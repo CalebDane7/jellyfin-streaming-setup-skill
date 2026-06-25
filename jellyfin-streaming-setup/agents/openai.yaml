@@ -1,0 +1,4 @@
+name: jellyfin-streaming-setup
+title: Jellyfin Streaming Setup
+description: Install, connect, and troubleshoot Jellyfin so a TV or client can stream movies from a computer or home server.
+default_prompt: Use this skill to set up or repair Jellyfin end to end. Preserve existing server data, prove the LAN URL, connect the TV or client with Quick Connect or manual URL, and verify playback instead of stopping at a process check.
