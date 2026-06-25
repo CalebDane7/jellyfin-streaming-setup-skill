@@ -1,7 +1,7 @@
-# Jellyfin Streaming Setup Skill
+# EZ Stream Movies Skill
 
-[![Public repo](https://img.shields.io/badge/repo-public-brightgreen)](https://github.com/CalebDane7/jellyfin-streaming-setup-skill)
-[![Skill](https://img.shields.io/badge/Codex%20%2F%20Claude-skill-blue)](jellyfin-streaming-setup/SKILL.md)
+[![Public repo](https://img.shields.io/badge/repo-public-brightgreen)](https://github.com/CalebDane7/ez-stream-movies-skill)
+[![Skill](https://img.shields.io/badge/Codex%20%2F%20Claude-skill-blue)](ez-stream-movies/SKILL.md)
 
 Set up Jellyfin so a TV, phone, tablet, or browser can stream movies from a computer or home server.
 
@@ -41,28 +41,28 @@ This skill gives the agent a repeatable setup and recovery workflow with proof g
 Clone the repo:
 
 ```bash
-git clone https://github.com/CalebDane7/jellyfin-streaming-setup-skill.git
-cd jellyfin-streaming-setup-skill
+git clone https://github.com/CalebDane7/ez-stream-movies-skill.git
+cd ez-stream-movies-skill
 ```
 
 Copy the skill folder into your Codex skills directory:
 
 ```bash
 mkdir -p ~/.codex/skills
-cp -R jellyfin-streaming-setup ~/.codex/skills/
+cp -R ez-stream-movies ~/.codex/skills/
 ```
 
 Or symlink it if you want local edits to update immediately:
 
 ```bash
 mkdir -p ~/.codex/skills
-ln -sfn "$PWD/jellyfin-streaming-setup" ~/.codex/skills/jellyfin-streaming-setup
+ln -sfn "$PWD/ez-stream-movies" ~/.codex/skills/ez-stream-movies
 ```
 
 Then ask Codex:
 
 ```text
-Use $jellyfin-streaming-setup to set up Jellyfin so my TV can stream movies from this computer. Automate the checks and stop only for admin approval, my Jellyfin password, or a TV Quick Connect code.
+Use $ez-stream-movies to set up Jellyfin so my TV can stream movies from this computer. Automate the checks and stop only for admin approval, my Jellyfin password, or a TV Quick Connect code.
 ```
 
 ## Install for Claude Code
@@ -70,23 +70,23 @@ Use $jellyfin-streaming-setup to set up Jellyfin so my TV can stream movies from
 Clone the repo, then copy or symlink the skill folder into `~/.claude/skills`:
 
 ```bash
-git clone https://github.com/CalebDane7/jellyfin-streaming-setup-skill.git
-cd jellyfin-streaming-setup-skill
+git clone https://github.com/CalebDane7/ez-stream-movies-skill.git
+cd ez-stream-movies-skill
 mkdir -p ~/.claude/skills
-cp -R jellyfin-streaming-setup ~/.claude/skills/
+cp -R ez-stream-movies ~/.claude/skills/
 ```
 
 Symlink option:
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -sfn "$PWD/jellyfin-streaming-setup" ~/.claude/skills/jellyfin-streaming-setup
+ln -sfn "$PWD/ez-stream-movies" ~/.claude/skills/ez-stream-movies
 ```
 
 Then ask Claude Code:
 
 ```text
-Use the jellyfin-streaming-setup skill to install or repair Jellyfin, add my movie folder, connect the TV app, and prove playback.
+Use the ez-stream-movies skill to install or repair Jellyfin, add my movie folder, connect the TV app, and prove playback.
 ```
 
 ## Quick start without an agent
@@ -94,19 +94,19 @@ Use the jellyfin-streaming-setup skill to install or repair Jellyfin, add my mov
 Probe a server:
 
 ```bash
-python3 jellyfin-streaming-setup/scripts/jellyfin_probe.py --port 8096
+python3 ez-stream-movies/scripts/jellyfin_probe.py --port 8096
 ```
 
 Probe a known URL:
 
 ```bash
-python3 jellyfin-streaming-setup/scripts/jellyfin_probe.py --server-url http://192.168.1.50:8096
+python3 ez-stream-movies/scripts/jellyfin_probe.py --server-url http://192.168.1.50:8096
 ```
 
 Authorize a TV Quick Connect code from an already-created Jellyfin user:
 
 ```bash
-python3 jellyfin-streaming-setup/scripts/quick_connect_authorize.py \
+python3 ez-stream-movies/scripts/quick_connect_authorize.py \
   --server-url http://192.168.1.50:8096 \
   --username YOUR_JELLYFIN_USER \
   --code "123 456"
@@ -117,33 +117,33 @@ The script prompts for the password. It does not print the password, access toke
 On Debian, Ubuntu, and derivatives, the Linux helper can use Jellyfin's official install script after verifying its checksum:
 
 ```bash
-bash jellyfin-streaming-setup/scripts/setup_jellyfin_linux.sh --install
+bash ez-stream-movies/scripts/setup_jellyfin_linux.sh --install
 ```
 
 Without `--install`, it only probes the local machine:
 
 ```bash
-bash jellyfin-streaming-setup/scripts/setup_jellyfin_linux.sh
+bash ez-stream-movies/scripts/setup_jellyfin_linux.sh
 ```
 
 On Windows, use the PowerShell probe from an ordinary terminal:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\jellyfin-streaming-setup\scripts\jellyfin_windows_probe.ps1 -Port 8096
+powershell -ExecutionPolicy Bypass -File .\ez-stream-movies\scripts\jellyfin_windows_probe.ps1 -Port 8096
 ```
 
 Run PowerShell as Administrator only if you deliberately want the helper to add local firewall rules:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\jellyfin-streaming-setup\scripts\jellyfin_windows_probe.ps1 -Port 8096 -OpenFirewall
+powershell -ExecutionPolicy Bypass -File .\ez-stream-movies\scripts\jellyfin_windows_probe.ps1 -Port 8096 -OpenFirewall
 ```
 
 ## Repository layout
 
 ```text
-jellyfin-streaming-setup-skill/
+ez-stream-movies-skill/
 ├── README.md
-├── jellyfin-streaming-setup/
+├── ez-stream-movies/
 │   ├── SKILL.md
 │   ├── agents/
 │   │   └── openai.yaml

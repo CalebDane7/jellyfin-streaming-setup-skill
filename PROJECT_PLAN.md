@@ -1,4 +1,4 @@
-# Jellyfin Streaming Setup Skill Plan
+# EZ Stream Movies Skill Plan
 
 ## Source Prompt
 
@@ -22,14 +22,26 @@ Create a separate public skill that contains only portable Jellyfin setup and tr
 ## 2026-06-25 Build Receipt
 
 - Created a separate public-safe local working tree for the new repository.
-- Added `jellyfin-streaming-setup/SKILL.md`, public setup/troubleshooting references, OpenAI skill metadata, README, MIT license, and helper scripts.
+- Added `ez-stream-movies/SKILL.md`, public setup/troubleshooting references, OpenAI skill metadata, README, MIT license, and helper scripts.
 - Validation run:
-  - `quick_validate.py jellyfin-streaming-setup` passed.
+  - `quick_validate.py ez-stream-movies` passed.
   - Python scripts passed `py_compile`.
   - Linux shell helper passed `bash -n`.
   - Windows PowerShell probe parsed successfully through `powershell.exe`.
   - Private-data scan found no local user names, local LAN IPs, prior TV codes, credential-store paths, GitHub tokens, or the private Jellyfin port. The only hit was a generic Windows `%ProgramData%` log path.
-- Published public GitHub repo: `https://github.com/CalebDane7/jellyfin-streaming-setup-skill`.
+- Published public GitHub repo: `https://github.com/CalebDane7/ez-stream-movies-skill`.
+
+## 2026-06-25 Rename Receipt
+
+- Renamed the public brand from `Jellyfin Streaming Setup Skill` to `EZ Stream Movies Skill` because the user wanted a more likable name using `e` and `z`.
+- Renamed the skill folder and frontmatter name to `ez-stream-movies`.
+- Kept Jellyfin in descriptions, examples, and source links so people searching for Jellyfin streaming setup can still find and use it.
+- Validation run after rename:
+  - `quick_validate.py ez-stream-movies` passed.
+  - Python scripts passed `py_compile`.
+  - Linux shell helper passed `bash -n`.
+  - Windows PowerShell probe parsed successfully through `powershell.exe`.
+  - Private-data scan found no local user names, local LAN IPs, prior TV codes, credential-store paths, GitHub tokens, or the private Jellyfin port.
 
 ## No-Regression Carry-Forward
 

@@ -21,7 +21,7 @@ If typing the password on the TV is slow or error-prone:
 3. Authorize the code from an already-authenticated Jellyfin browser session, phone app, or:
 
 ```bash
-python3 jellyfin-streaming-setup/scripts/quick_connect_authorize.py \
+python3 ez-stream-movies/scripts/quick_connect_authorize.py \
   --server-url http://SERVER_IP:8096 \
   --username YOUR_JELLYFIN_USER \
   --code "123 456"
@@ -50,7 +50,7 @@ Do not assume `8096` is active.
 2. Check active listeners:
 
 ```bash
-python3 jellyfin-streaming-setup/scripts/jellyfin_probe.py --port 8096
+python3 ez-stream-movies/scripts/jellyfin_probe.py --port 8096
 ```
 
 3. On Windows, use the PowerShell probe to inspect listeners and firewall state.

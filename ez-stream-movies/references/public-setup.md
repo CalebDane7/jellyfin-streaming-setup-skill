@@ -39,13 +39,13 @@ Movies library:
 4. Run the Windows probe:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\jellyfin-streaming-setup\scripts\jellyfin_windows_probe.ps1 -Port 8096
+powershell -ExecutionPolicy Bypass -File .\ez-stream-movies\scripts\jellyfin_windows_probe.ps1 -Port 8096
 ```
 
 5. If the TV cannot reach the server but localhost works, run PowerShell as Administrator and add local firewall rules:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\jellyfin-streaming-setup\scripts\jellyfin_windows_probe.ps1 -Port 8096 -OpenFirewall
+powershell -ExecutionPolicy Bypass -File .\ez-stream-movies\scripts\jellyfin_windows_probe.ps1 -Port 8096 -OpenFirewall
 ```
 
 Use `-OpenFirewall` only after confirming the server should be reachable from the local network.
@@ -55,13 +55,13 @@ Use `-OpenFirewall` only after confirming the server should be reachable from th
 Debian, Ubuntu, and derivatives can use Jellyfin's official install script after checksum verification:
 
 ```bash
-bash jellyfin-streaming-setup/scripts/setup_jellyfin_linux.sh --install
+bash ez-stream-movies/scripts/setup_jellyfin_linux.sh --install
 ```
 
 Without `--install`, the helper only probes local state:
 
 ```bash
-bash jellyfin-streaming-setup/scripts/setup_jellyfin_linux.sh
+bash ez-stream-movies/scripts/setup_jellyfin_linux.sh
 ```
 
 Common Linux checks:

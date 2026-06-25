@@ -76,7 +76,7 @@ def probe(base_url: str, timeout: float) -> ProbeResult:
         url,
         headers={
             "Accept": "application/json",
-            "User-Agent": "jellyfin-streaming-setup-skill/1.0",
+            "User-Agent": "ez-stream-movies-skill/1.0",
         },
     )
     try:

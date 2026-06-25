@@ -1,9 +1,9 @@
 ---
-name: jellyfin-streaming-setup
+name: ez-stream-movies
 description: Set up, connect, and troubleshoot Jellyfin for streaming movies from a computer or home server to TV apps, phones, tablets, and browsers. Use when Codex needs to install or start Jellyfin, preserve an existing server profile, open local network access, find the LAN URL, add movie libraries, connect Android TV/Roku/WebOS/other clients, authorize Quick Connect codes, diagnose password/login prompts, repair firewall or port issues, prove TV playback, or reduce transcoding/direct-play problems.
 ---
 
-# Jellyfin Streaming Setup
+# EZ Stream Movies
 
 ## Purpose
 
@@ -62,14 +62,14 @@ Help a user stream personal movie files from a computer or server to a TV or oth
 Probe a server or port:
 
 ```bash
-python3 jellyfin-streaming-setup/scripts/jellyfin_probe.py --port 8096
-python3 jellyfin-streaming-setup/scripts/jellyfin_probe.py --server-url http://192.168.1.50:8096
+python3 ez-stream-movies/scripts/jellyfin_probe.py --port 8096
+python3 ez-stream-movies/scripts/jellyfin_probe.py --server-url http://192.168.1.50:8096
 ```
 
 Authorize a TV Quick Connect code:
 
 ```bash
-python3 jellyfin-streaming-setup/scripts/quick_connect_authorize.py \
+python3 ez-stream-movies/scripts/quick_connect_authorize.py \
   --server-url http://192.168.1.50:8096 \
   --username YOUR_JELLYFIN_USER \
   --code "123 456"
@@ -78,14 +78,14 @@ python3 jellyfin-streaming-setup/scripts/quick_connect_authorize.py \
 Linux probe or install helper:
 
 ```bash
-bash jellyfin-streaming-setup/scripts/setup_jellyfin_linux.sh
-bash jellyfin-streaming-setup/scripts/setup_jellyfin_linux.sh --install
+bash ez-stream-movies/scripts/setup_jellyfin_linux.sh
+bash ez-stream-movies/scripts/setup_jellyfin_linux.sh --install
 ```
 
 Windows probe:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\jellyfin-streaming-setup\scripts\jellyfin_windows_probe.ps1 -Port 8096
+powershell -ExecutionPolicy Bypass -File .\ez-stream-movies\scripts\jellyfin_windows_probe.ps1 -Port 8096
 ```
 
 ## Troubleshooting Priority

@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 
 
-CLIENT = "jellyfin-streaming-setup-skill"
+CLIENT = "ez-stream-movies-skill"
 VERSION = "1.0"
 
 
@@ -72,7 +72,7 @@ def auth_header(token: str | None = None) -> str:
     parts = [
         f'Client="{CLIENT}"',
         f'Device="{device}"',
-        'DeviceId="jellyfin-streaming-setup-skill"',
+        'DeviceId="ez-stream-movies-skill"',
         f'Version="{VERSION}"',
     ]
     if token:
